@@ -1,0 +1,25 @@
+<html>
+<head>
+    <title>Add Account</title>
+</head>
+<body>
+    <h2>Add User Account</h2>
+    <form action="/addAccount" method="POST">
+        <label for="UserName">User Name:</label>
+        <input type="text" id="UserName" name="UserName" required><br><br>
+
+        <label for="Number">Ph. Number:</label>
+        <input type="number" id="PhoneNumber" name="PhoneNumber" required><br><br>
+
+        <label for="Amount">Initial Amount:</label>
+        <input type="number" id="Amount" name="Amount" required><br><br>
+
+        <label for="Password">Password:</label>
+        <input type="password" id="Password" name="Password" required><br><br>
+
+        <button type="submit">Add Account</button>
+    </form>
+    <br>
+    <a href="/adminPanel.html">Back to Admin Panel</a>
+</body>
+</html>

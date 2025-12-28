@@ -1,0 +1,76 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel</title>
+    <style>
+        /* CSS to Style Buttons */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+        }
+
+        li {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 200px;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 18px;
+            color: white;
+            background-color: #4CAF50; /* Green button */
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049; /* Darker green on hover */
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        window.onload = function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const userName = urlParams.get('name');
+            if (userName) {
+                document.getElementById("welcomeMsg").innerHTML = "Welcome, " + userName + "!";
+            }
+        };
+    </script>
+
+    <h2 id="welcomeMsg" style="text-align:center; color:black;"></h2>
+
+    <div class="container" style="text-align: center;">
+        <ul>
+            <li><a href="Deposit.html" class="btn" target="_self">Deposit</a></li>
+            <li><a href="Withdraw.html" class="btn" target="_self">Withdraw</a></li>
+            <li><a href="TotalAmount.html" class="btn" target="_self">Check Balance</a></li>
+        </ul>
+    </div>
+</body>
+
+</html>

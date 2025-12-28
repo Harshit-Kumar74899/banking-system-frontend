@@ -1,0 +1,88 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        input {
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .options {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .options a {
+            text-decoration: none;
+            color: #3498db;
+            margin: 5px;
+        }
+        .options a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h2>User Login</h2>
+        <form action="/userLogin" method="POST">
+            <input type="number" name="AccNumber" placeholder="Account Number" required>
+            <input type="password" name="Password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>        
+
+        <div class="options" id="userOptions" style="display:none;">
+            <h2>User Options</h2>
+            <a href="/deposit.html">Deposit</a> |
+            <a href="/withdraw.html">Withdraw</a> |
+            <a href="/viewBalance.html">View Balance</a>
+        </div>
+    </div>
+    <script>
+        // Show options if user is logged in successfully
+        window.onload = function () {
+            const loggedIn = sessionStorage.getItem('userLoggedIn');
+            if (loggedIn === 'true') {
+                document.getElementById('userOptions').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
